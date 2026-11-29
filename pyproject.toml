@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-judge-position-bias-audit"
+version = "0.1.0"
+description = "Audits LLM-as-a-Judge pairwise evaluations by running A/B vs B/A swap consistency, position-preference skew, length-bias correlation, and Cohen's kappa agreement"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+llm-judge-position-bias-audit = "llm_judge_position_bias_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_judge_position_bias_audit*"]
